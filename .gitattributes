@@ -1,5 +1,6 @@
-# MammoLingo is intentionally authored and deployed from dist/.
-# Include its hand-written web assets in GitHub Linguist's language statistics.
-# The explicit false values also override path-based generated, vendored, and
-# documentation heuristics that can otherwise exclude a deployment directory.
-dist/** linguist-generated=false linguist-vendored=false linguist-documentation=false linguist-detectable=true
+# The app is intentionally authored and deployed from dist/.
+# Count its JavaScript runtime without treating dist/ as generated or vendored.
+dist/** linguist-generated=false linguist-vendored=false linguist-documentation=false
+dist/*.js linguist-detectable=true
+dist/*.css linguist-detectable=false
+dist/*.html linguist-detectable=false
