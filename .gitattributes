@@ -1,6 +1,0 @@
-# The app is intentionally authored and deployed from dist/.
-# Count its JavaScript runtime without treating dist/ as generated or vendored.
-dist/** -linguist-generated -linguist-vendored -linguist-documentation
-dist/*.js linguist-detectable
-dist/*.css -linguist-detectable
-dist/*.html -linguist-detectable
