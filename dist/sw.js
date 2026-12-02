@@ -1,9 +1,9 @@
 const SCOPE = self.registration.scope;
 const CACHE_PREFIX = 'mammolingo:' + SCOPE + ':';
-const CACHE = CACHE_PREFIX + 'v41';
+const CACHE = CACHE_PREFIX + 'v42';
 const ASSETS=['./','./index.html','./404.html','./privacy.html','./terms.html','./styles.css','./app.js','./legal.js','./manifest.webmanifest','./icon.svg','./favicon-32.png','./icon-192.png','./icon-512.png','./apple-touch-icon.png','./mammolingo-lockup.png'];
 self.addEventListener('install', event => event.waitUntil(
-  caches.open(CACHE).then(cache => cache.addAll(ASSETS)).then(() => self.skipWaiting())
+  caches.open(CACHE).then(cache => cache.addAll(ASSETS.map(asset => new Request(asset, { cache: 'reload' })))).then(() => self.skipWaiting())
 ));
 
 self.addEventListener('activate', event => event.waitUntil((async () => {
