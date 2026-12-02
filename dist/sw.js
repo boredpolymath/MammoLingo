@@ -1,11 +1,37 @@
-const VERSION='mammogram-explainer-v40';
+const SCOPE = self.registration.scope;
+const CACHE_PREFIX = 'mammolingo:' + SCOPE + ':';
+const CACHE = CACHE_PREFIX + 'v41';
 const ASSETS=['./','./index.html','./404.html','./privacy.html','./terms.html','./styles.css','./app.js','./legal.js','./manifest.webmanifest','./icon.svg','./favicon-32.png','./icon-192.png','./icon-512.png','./apple-touch-icon.png','./mammolingo-lockup.png'];
-self.addEventListener('install', event => event.waitUntil(caches.open(VERSION).then(cache => cache.addAll(ASSETS)).then(() => self.skipWaiting())));
-self.addEventListener('activate', event => event.waitUntil(caches.keys().then(keys => Promise.all(keys.filter(key => key !== VERSION).map(key => caches.delete(key)))).then(() => self.clients.claim())));
+self.addEventListener('install', event => event.waitUntil(
+  caches.open(CACHE).then(cache => cache.addAll(ASSETS)).then(() => self.skipWaiting())
+));
+
+self.addEventListener('activate', event => event.waitUntil((async () => {
+  const keys = await caches.keys();
+  await Promise.all(keys.filter(key => key.startsWith(CACHE_PREFIX) && key !== CACHE)
+    .map(key => caches.delete(key)));
+  await self.clients.claim();
+})()));
+
 self.addEventListener('fetch', event => {
-  if(event.request.method !== 'GET' || new URL(event.request.url).origin !== self.location.origin) return;
-  event.respondWith(caches.match(event.request).then(cached => cached || fetch(event.request).then(response => {
-    if(response.ok) caches.open(VERSION).then(cache => cache.put(event.request, response.clone()));
+  const { request } = event;
+  if (request.method !== 'GET' || !request.url.startsWith(SCOPE)) return;
+  event.respondWith((async () => {
+    const cache = await caches.open(CACHE);
+    const cached = await cache.match(request);
+    if (cached) return cached;
+
+    let response;
+    try {
+      response = await fetch(request);
+    } catch {
+      return request.mode === 'navigate'
+        ? (await cache.match('./index.html')) || Response.error()
+        : Response.error();
+    }
+    if (response.ok && !response.redirected) {
+      await cache.put(request, response.clone()).catch(() => {});
+    }
     return response;
-  }).catch(() => event.request.mode === 'navigate' ? caches.match('./index.html') : Response.error())));
+  })());
 });

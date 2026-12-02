@@ -29,7 +29,7 @@ const app = await readFile(new URL('app.js', dist), 'utf8');
 assert.match(app, /window\.MammoLingo/, 'App test API is missing');
 assert.doesNotMatch(app, /innerHTML=.*search\.value/i, 'Search input must not be injected as HTML');
 const sw = await readFile(new URL('sw.js', dist), 'utf8');
-assert.match(sw, /new URL\(event\.request\.url\)\.origin !== self\.location\.origin/, 'Service worker must not intercept cross-origin requests');
+assert.match(sw, /!request\.url\.startsWith\(SCOPE\)/, 'Service worker must only handle requests in its scope');
 for (const asset of [...sw.matchAll(/'\.\/([^']+)'/g)].map((match) => match[1]).filter((asset) => asset !== '')) {
   try { await stat(path.join(fileURLToPath(dist), asset)); } catch { assert.fail(`Service worker references missing asset: ${asset}`); }
 }
