@@ -72,9 +72,19 @@ test('worker confines cache reads, writes, and cleanup to its own app', async ()
 
   assert.equal(request(siblingUrl), undefined);
   assert.equal(request('https://example.test/'), undefined);
+  assert.equal(request(scope + 'extra.js', 'same-origin'), undefined);
   assert.equal(await (await request(scope + 'index.html')).text(), 'APP SHELL');
+  assert.equal(await (await request(scope + 'privacy.html?ref=help')).text(), 'APP SHELL');
   const cache = [...caches.entries()].find(([key]) => key.startsWith(prefix))[1];
+  const shellSize = cache.size;
+  online = true;
+  assert.equal(await (await request(scope + 'notes.html')).text(), 'NETWORK');
+  cache.delete(scope + 'index.html');
+  assert.equal(await (await request(scope + 'index.html?ref=home')).text(), 'NETWORK');
+  assert.equal(cache.size, shellSize - 1, 'Worker stored an unlisted path or query variant');
+
   cache.clear();
+  online = false;
   assert.equal((await request(scope + 'index.html')).type, 'error', 'Worker served content from a sibling cache');
   online = true;
   assert.equal(await (await request(scope + 'index.html')).text(), 'NETWORK');
