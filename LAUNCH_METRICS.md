@@ -15,4 +15,4 @@ The owner will review the following aggregate, non-health-data signals monthly:
 | Content-feedback trend | Public issue tracker labels, excluding health details | Use the content-governance workflow. |
 | Search-success proxy | Voluntary, non-health-data issue feedback only | Do not infer individual behavior or add event tracking. |
 
-This is intentionally not a user-analytics program. It cannot measure a user’s search success or completion rate directly, and that limitation is accepted to avoid creating a health-data trail.
+Optional app-open analytics measures aggregate openings only. Search success and completion rates remain outside app analytics.

@@ -46,7 +46,7 @@ MammoLingo was made for that small but important in-between moment: when someone
 
 ## Privacy by design
 
-MammoLingo is a lightweight static web app with no account, report upload, analytics, advertising, or server-side application code. A search stays in the browser; saved terms stay on the device. No one should need to create a new health-data trail just to look up a word.
+MammoLingo is a lightweight static web app with no account, report upload, advertising, or server-side application code. Optional analytics counts app opens when enabled in Analytics preferences. A search stays in the browser; saved terms stay on the device. No one should need to create a new health-data trail just to look up a word.
 
 ## A carefully scoped glossary
 
